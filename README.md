@@ -37,18 +37,18 @@
 
 | Project | What it demonstrates |
 | --- | --- |
-| **[Signal Forge](https://github.com/saturnone1/Signal-Forge)** | DDS, NATS, and gRPC integration workbench for developing, testing, and automating distributed messaging workflows. |
+| **[Signal Forge](https://github.com/saturnone1/Signal-Forge)** | Web-based DDS workbench using DDSClient, with message modules, topic/QoS configuration, and publish/subscribe workflows. |
 | **[Cline for Visual Studio 2022](https://github.com/saturnone1/Cline_for_VisualStudio_2022_17.12)** | Cline-style AI coding agent with a VSIX host, WebView2 UI, Node.js sidecar, and shared packaging for Visual Studio 17.0 and 17.12. |
 | **[VS MCP Server for Visual Studio 2022](https://github.com/saturnone1/vs_2022_mcp)** | MCP server port adapted for Visual Studio 2022 17.12 and .NET 9. |
 | **[MCP Server Bundle](https://github.com/saturnone1/MCP-Servers-LIG)** | C#/.NET MCP servers spanning developer tools, databases, infrastructure, and Windows engineering applications. |
 | **[DDS Discovery Service](https://github.com/saturnone1/DDS_Discovery_Service)** | Active-active RTPS/SPDP relay for RTI Connext DDS participants in Kubernetes networks without reliable multicast discovery. |
-| **[LIGClaw](https://github.com/saturnone1/LIGClaw)** | Local-first Windows assistant architecture using WPF, a Node.js sidecar, and versioned JSON-RPC IPC. |
+| **[LIGClaw](https://github.com/saturnone1/LIGClaw)** | Phase 0 Windows assistant foundation: WPF host, Node.js sidecar, versioned JSON-RPC, and heartbeat. Conversation and the Phase 1 shell remain in [draft PR #1](https://github.com/saturnone1/LIGClaw/pull/1). |
 
 <details>
 <summary><strong>More work</strong></summary>
 
 - [Link16 RAG](https://github.com/saturnone1/Link16_RAG) — .NET 9 REST RAG service with SQLite-backed retrieval and source-grounded responses.
-- **DDSClient** *(private)* — unified Windows and Linux build, validation, and packaging workflows for a cross-platform DDS client.
+- [DDSClient](https://github.com/saturnone1/DDSClient) — public C# and C++ DDS libraries, CLI tools, message-module generation, and Windows/Linux offline build packaging.
 
 </details>
 
