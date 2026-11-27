@@ -42,7 +42,7 @@
 | **[VS MCP Server for Visual Studio 2022](https://github.com/saturnone1/vs_2022_mcp)** | MCP server port adapted for Visual Studio 2022 17.12 and .NET 9. |
 | **[MCP Server Bundle](https://github.com/saturnone1/MCP-Servers-LIG)** | C#/.NET MCP servers spanning developer tools, databases, infrastructure, and Windows engineering applications. |
 | **[DDS Discovery Service](https://github.com/saturnone1/DDS_Discovery_Service)** | Active-active RTPS/SPDP relay for RTI Connext DDS participants in Kubernetes networks without reliable multicast discovery. |
-| **[LIGClaw](https://github.com/saturnone1/LIGClaw)** | Phase 0 Windows assistant foundation: WPF host, Node.js sidecar, versioned JSON-RPC, and heartbeat. Conversation and the Phase 1 shell remain in [draft PR #1](https://github.com/saturnone1/LIGClaw/pull/1). |
+| **[LIGClaw](https://github.com/saturnone1/LIGClaw)** | v0.6.0 Windows assistant development baseline: conversation, approved Windows tools, local memory/jobs, and MCP over a Desktop-owned JSON-RPC boundary. Beta release gates and the remaining dependency audit finding are documented in the repository. |
 
 <details>
 <summary><strong>More work</strong></summary>
