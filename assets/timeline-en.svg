@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" width="720" height="330" role="img" aria-label="2026 timeline">
+<rect width="720" height="330" rx="16" fill="#0f1530" stroke="#2c3566"/>
+<text x="40" y="40" font-family="'Segoe UI','Malgun Gothic','Apple SD Gothic Neo','Noto Sans CJK KR',system-ui,Arial,sans-serif" font-size="18" font-weight="700" fill="#e6edf3">2026 timeline</text>
+<text x="40" y="60" font-family="'Segoe UI','Malgun Gothic','Apple SD Gothic Neo','Noto Sans CJK KR',system-ui,Arial,sans-serif" font-size="12" fill="#a5b4fc">Repository creation dates; December shows the latest merged work</text>
+<line x1="40" y1="100" x2="680" y2="100" stroke="#8fa2ff" stroke-width="2"/>
+<circle cx="46" cy="100" r="6" fill="#8fa2ff"/>
+<text x="40" y="128" font-family="'Segoe UI','Malgun Gothic','Apple SD Gothic Neo','Noto Sans CJK KR',system-ui,Arial,sans-serif" font-size="14" font-weight="700" fill="#e6edf3">May – Jun</text>
+<text x="40" y="154" font-family="'Segoe UI','Malgun Gothic','Apple SD Gothic Neo','Noto Sans CJK KR',system-ui,Arial,sans-serif" font-size="12" fill="#e6edf3">Cline for VS 2022</text>
+<text x="40" y="180" font-family="'Segoe UI','Malgun Gothic','Apple SD Gothic Neo','Noto Sans CJK KR',system-ui,Arial,sans-serif" font-size="12" fill="#e6edf3">VS MCP server</text>
+<text x="40" y="206" font-family="'Segoe UI','Malgun Gothic','Apple SD Gothic Neo','Noto Sans CJK KR',system-ui,Arial,sans-serif" font-size="12" fill="#e6edf3">MCP server bundle</text>
+<text x="40" y="232" font-family="'Segoe UI','Malgun Gothic','Apple SD Gothic Neo','Noto Sans CJK KR',system-ui,Arial,sans-serif" font-size="12" fill="#e6edf3">DDS libraries</text>
+<circle cx="211" cy="100" r="6" fill="#8fa2ff"/>
+<text x="205" y="128" font-family="'Segoe UI','Malgun Gothic','Apple SD Gothic Neo','Noto Sans CJK KR',system-ui,Arial,sans-serif" font-size="14" font-weight="700" fill="#e6edf3">Jul – Aug</text>
+<text x="205" y="154" font-family="'Segoe UI','Malgun Gothic','Apple SD Gothic Neo','Noto Sans CJK KR',system-ui,Arial,sans-serif" font-size="12" fill="#e6edf3">LIGClaw</text>
+<text x="205" y="180" font-family="'Segoe UI','Malgun Gothic','Apple SD Gothic Neo','Noto Sans CJK KR',system-ui,Arial,sans-serif" font-size="12" fill="#e6edf3">RAGFlow-LIG</text>
+<text x="205" y="206" font-family="'Segoe UI','Malgun Gothic','Apple SD Gothic Neo','Noto Sans CJK KR',system-ui,Arial,sans-serif" font-size="12" fill="#e6edf3">Signal Forge</text>
+<text x="205" y="232" font-family="'Segoe UI','Malgun Gothic','Apple SD Gothic Neo','Noto Sans CJK KR',system-ui,Arial,sans-serif" font-size="12" fill="#e6edf3">Neuxs-Gitea</text>
+<text x="205" y="258" font-family="'Segoe UI','Malgun Gothic','Apple SD Gothic Neo','Noto Sans CJK KR',system-ui,Arial,sans-serif" font-size="12" fill="#e6edf3">StockTrader</text>
+<circle cx="376" cy="100" r="6" fill="#8fa2ff"/>
+<text x="370" y="128" font-family="'Segoe UI','Malgun Gothic','Apple SD Gothic Neo','Noto Sans CJK KR',system-ui,Arial,sans-serif" font-size="14" font-weight="700" fill="#e6edf3">Oct – Nov</text>
+<text x="370" y="154" font-family="'Segoe UI','Malgun Gothic','Apple SD Gothic Neo','Noto Sans CJK KR',system-ui,Arial,sans-serif" font-size="12" fill="#e6edf3">Selene and Helios</text>
+<text x="370" y="180" font-family="'Segoe UI','Malgun Gothic','Apple SD Gothic Neo','Noto Sans CJK KR',system-ui,Arial,sans-serif" font-size="12" fill="#e6edf3">DesktopSplitter</text>
+<text x="370" y="206" font-family="'Segoe UI','Malgun Gothic','Apple SD Gothic Neo','Noto Sans CJK KR',system-ui,Arial,sans-serif" font-size="12" fill="#e6edf3">DnA Office</text>
+<circle cx="541" cy="100" r="6" fill="#8fa2ff"/>
+<text x="535" y="128" font-family="'Segoe UI','Malgun Gothic','Apple SD Gothic Neo','Noto Sans CJK KR',system-ui,Arial,sans-serif" font-size="14" font-weight="700" fill="#e6edf3">Dec</text>
+<text x="535" y="154" font-family="'Segoe UI','Malgun Gothic','Apple SD Gothic Neo','Noto Sans CJK KR',system-ui,Arial,sans-serif" font-size="12" fill="#e6edf3">Selene and Helios rebrand</text>
+<text x="535" y="180" font-family="'Segoe UI','Malgun Gothic','Apple SD Gothic Neo','Noto Sans CJK KR',system-ui,Arial,sans-serif" font-size="12" fill="#e6edf3">Signal Forge Rust rewrite</text>
+</svg>

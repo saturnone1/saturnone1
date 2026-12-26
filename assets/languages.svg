@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 190" width="720" height="190" role="img" aria-label="Primary language of featured repositories">
+<rect width="720" height="190" rx="16" fill="#0f1530" stroke="#2c3566"/>
+<text x="40" y="38" font-family="'Segoe UI',system-ui,-apple-system,Arial,sans-serif" font-size="18" font-weight="700" fill="#e6edf3">Languages across featured repositories</text>
+<text x="40" y="58" font-family="'Segoe UI',system-ui,-apple-system,Arial,sans-serif" font-size="12" fill="#a5b4fc">GitHub primary language per repository (21 repos), not lines of code</text>
+<clipPath id="ccard"><rect x="40" y="74" width="640" height="18" rx="9"/></clipPath><g clip-path="url(#ccard)">
+<rect x="40.0" y="74" width="335.7" height="18" fill="#9b6cf0"/>
+<rect x="375.2" y="74" width="122.4" height="18" fill="#f34b7d"/>
+<rect x="497.1" y="74" width="61.5" height="18" fill="#3b82f6"/>
+<rect x="558.1" y="74" width="31.0" height="18" fill="#3178c6"/>
+<rect x="588.6" y="74" width="31.0" height="18" fill="#00add8"/>
+<rect x="619.0" y="74" width="31.0" height="18" fill="#facc15"/>
+<rect x="649.5" y="74" width="31.0" height="18" fill="#8b949e"/>
+</g>
+<circle cx="46" cy="120" r="6" fill="#9b6cf0"/>
+<text x="58" y="124" font-family="'Segoe UI',system-ui,-apple-system,Arial,sans-serif" font-size="13" fill="#e6edf3">C# <tspan fill="#a5b4fc">11</tspan></text>
+<circle cx="206" cy="120" r="6" fill="#f34b7d"/>
+<text x="218" y="124" font-family="'Segoe UI',system-ui,-apple-system,Arial,sans-serif" font-size="13" fill="#e6edf3">C++ <tspan fill="#a5b4fc">4</tspan></text>
+<circle cx="366" cy="120" r="6" fill="#3b82f6"/>
+<text x="378" y="124" font-family="'Segoe UI',system-ui,-apple-system,Arial,sans-serif" font-size="13" fill="#e6edf3">PowerShell <tspan fill="#a5b4fc">2</tspan></text>
+<circle cx="526" cy="120" r="6" fill="#3178c6"/>
+<text x="538" y="124" font-family="'Segoe UI',system-ui,-apple-system,Arial,sans-serif" font-size="13" fill="#e6edf3">TypeScript <tspan fill="#a5b4fc">1</tspan></text>
+<circle cx="46" cy="148" r="6" fill="#00add8"/>
+<text x="58" y="152" font-family="'Segoe UI',system-ui,-apple-system,Arial,sans-serif" font-size="13" fill="#e6edf3">Go <tspan fill="#a5b4fc">1</tspan></text>
+<circle cx="206" cy="148" r="6" fill="#facc15"/>
+<text x="218" y="152" font-family="'Segoe UI',system-ui,-apple-system,Arial,sans-serif" font-size="13" fill="#e6edf3">Python <tspan fill="#a5b4fc">1</tspan></text>
+<circle cx="366" cy="148" r="6" fill="#8b949e"/>
+<text x="378" y="152" font-family="'Segoe UI',system-ui,-apple-system,Arial,sans-serif" font-size="13" fill="#e6edf3">No language detected <tspan fill="#a5b4fc">1</tspan></text>
+</svg>

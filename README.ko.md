@@ -66,17 +66,11 @@
 ## 한눈에 보기
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/radar-dark.svg" />
-    <img src="assets/radar-light.svg" width="640" alt="레이더 차트: 최근 12개월 분야별 커밋. AI 도구·RAG 459, Windows·.NET 앱 200, 실시간 메시징 78, 원격 데스크톱·미디어 29, 인프라·배포 13." />
-  </picture>
+  <img src="assets/radar.svg" width="640" alt="레이더 차트: 최근 12개월 분야별 커밋. AI 도구·RAG 459, Windows·.NET 앱 200, 실시간 메시징 78, 원격 데스크톱·미디어 29, 인프라·배포 13." />
 </p>
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/languages-dark.svg" />
-    <img src="assets/languages-light.svg" width="640" alt="소개한 저장소의 주 언어: C# 11, C++ 4, PowerShell 2, TypeScript 1, Go 1, Python 1, 감지 안 됨 1." />
-  </picture>
+  <img src="assets/languages.svg" width="640" alt="소개한 저장소의 주 언어: C# 11, C++ 4, PowerShell 2, TypeScript 1, Go 1, Python 1, 감지 안 됨 1." />
 </p>
 
 <sub>두 차트는 공개 GitHub 데이터(2026-12-27 기준)로 [`tools/build_assets.py`](tools/build_assets.py)가 생성합니다. 포크가 아닌 저장소 21개, 2025-12-27 이후 이 계정이 작성한 커밋 779개입니다. 레이더 반지름 = 100 × ln(1 + 커밋) / ln(1 + 가장 큰 축의 커밋)이며, 작은 분야도 보이도록 로그 스케일을 썼습니다. 실제 커밋 수는 차트에 적혀 있습니다. 포크와 이력 없는 스냅샷 저장소는 제외했습니다. 차트 안의 글은 영어입니다.</sub>
@@ -95,36 +89,9 @@
 
 GitHub 저장소 생성일 기준이며, 12월에는 최근 병합된 작업을 적었습니다.
 
-```mermaid
-flowchart LR
-    subgraph P0["5~6월"]
-        direction TB
-        P0_0["Cline for Visual Studio 2022"]
-        P0_1["VS MCP 서버"]
-        P0_2["MCP 서버 번들"]
-        P0_3["DDS 라이브러리"]
-    end
-    subgraph P1["7~8월"]
-        direction TB
-        P1_0["LIGClaw"]
-        P1_1["RAGFlow-LIG"]
-        P1_2["Signal Forge"]
-        P1_3["Neuxs-Gitea"]
-        P1_4["StockTrader"]
-    end
-    subgraph P2["10~11월"]
-        direction TB
-        P2_0["Selene과 Helios"]
-        P2_1["DesktopSplitter"]
-        P2_2["DnA Office"]
-    end
-    subgraph P3["12월"]
-        direction TB
-        P3_0["Selene과 Helios 리브랜드"]
-        P3_1["Signal Forge Rust 재작성"]
-    end
-    P0 --> P1 --> P2 --> P3
-```
+<p align="center">
+  <img src="assets/timeline-ko.svg" width="640" alt="2026 timeline of repository creation" />
+</p>
 
 ## 포크와 기여
 
