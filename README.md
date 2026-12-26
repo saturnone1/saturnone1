@@ -4,6 +4,8 @@
 
 <h1 align="center">saturnone1</h1>
 
+<p align="center"><a href="README.ko.md">한국어</a> · <strong>English</strong></p>
+
 <p align="center">
   <strong>Windows &amp; .NET engineer building AI developer tools and distributed systems</strong><br />
   Visual Studio extensions · MCP integrations · DDS · NATS · gRPC · RAG
@@ -44,13 +46,17 @@
 | **[DDS Discovery Service](https://github.com/saturnone1/DDS_Discovery_Service)** | Active-active RTPS/SPDP relay for RTI Connext DDS participants in Kubernetes networks without reliable multicast discovery. |
 | **[LIGClaw](https://github.com/saturnone1/LIGClaw)** | v0.6.0 Windows assistant development baseline: conversation, approved Windows tools, local memory/jobs, and MCP over a Desktop-owned JSON-RPC boundary. Beta release gates and dependency provenance are documented in the repository. |
 
-<details>
-<summary><strong>More work</strong></summary>
+## More work
 
-- [Link16 RAG](https://github.com/saturnone1/Link16_RAG) — .NET 9 REST RAG service with SQLite-backed retrieval and source-grounded responses.
-- [DDSClient](https://github.com/saturnone1/DDSClient) — public C# and C++ DDS libraries, CLI tools, message-module generation, and Windows/Linux offline build packaging.
-
-</details>
+| Area | Projects |
+| --- | --- |
+| Offline remote desktop | [Selene](https://github.com/saturnone1/Selene) — Moonlight client customized for offline remote desktop and multi-host workspaces · [Helios](https://github.com/saturnone1/Helios) — Sunshine server customized for offline remote desktop and configurable Linux display resolution · [DesktopSplitter](https://github.com/saturnone1/DesktopSplitter) — split one physical monitor into real virtual monitors (IddCx) |
+| DDS | [DDSClient](https://github.com/saturnone1/DDSClient) — C# and C++ DDS libraries, CLI, message-module generation and offline build packaging · [DDS_Nuget](https://github.com/saturnone1/DDS_Nuget) and [DDS_CPP](https://github.com/saturnone1/DDS_CPP) — the C# and C++ submodules |
+| RAG and knowledge | [RAGFlow-LIG](https://github.com/saturnone1/RAGFlow-LIG) — RAGFlow v1.1.0 customization for air-gapped deployment · [Link16 RAG](https://github.com/saturnone1/Link16_RAG) — .NET 9 REST RAG service with SQLite-backed retrieval |
+| Office and trading | [DnA Office](https://github.com/saturnone1/dna-office) — Excel/Word/PowerPoint AI add-in (AGPL-3.0) · [StockTrader](https://github.com/saturnone1/stock-trader) — .NET 10 strategy backtesting and trading app with a Svelte UI |
+| Air-gapped platform and HLA | [Neuxs-Gitea](https://github.com/saturnone1/Neuxs-Gitea) — Gitea + Harbor air-gapped platform · [MAKRTI Client](https://github.com/saturnone1/MAKRTI_Client) — C++17/C# HLA client skeleton (Apache-2.0) |
+| Utilities and standards | [antiblocker](https://github.com/saturnone1/antiblocker) — password-gated download proxy · [VNC_Window](https://github.com/saturnone1/VNC_Window) — browser remote-view prototype · [Engineering Standards](https://github.com/saturnone1/Engineering-Standards) — reusable PR policy workflow |
+| Archive | [TurtleBot3 RL navigation](https://github.com/saturnone1/TurtleBot3-Navigation-by-QLearning-SARSA-DQN) · [System Control Dashboard](https://github.com/saturnone1/System-Control-Dashboard---WinUI) · [SQL_Researcher](https://github.com/saturnone1/SQL_Researcher.github.io) · [saturnone1.github.io](https://github.com/saturnone1/saturnone1.github.io) |
 
 ## How I build
 
