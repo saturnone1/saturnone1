@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 540" width="720" height="540" role="img" aria-label="Radar chart of commits per focus area in the last 12 months">
+<rect width="720" height="540" rx="16" fill="#0f1530" stroke="#2c3566"/>
+<text x="360" y="34" text-anchor="middle" font-family="'Segoe UI',system-ui,-apple-system,Arial,sans-serif" font-size="18" font-weight="700" fill="#e6edf3">Where my commits went</text>
+<text x="360" y="54" text-anchor="middle" font-family="'Segoe UI',system-ui,-apple-system,Arial,sans-serif" font-size="12" fill="#a5b4fc">public repositories, last 12 months, log-scaled</text>
+<polygon points="360.0,255.0 398.0,282.6 383.5,327.4 336.5,327.4 322.0,282.6" fill="none" stroke="#2c3566" stroke-width="1"/>
+<polygon points="360.0,215.0 436.1,270.3 407.0,359.7 313.0,359.7 283.9,270.3" fill="none" stroke="#2c3566" stroke-width="1"/>
+<polygon points="360.0,175.0 474.1,257.9 430.5,392.1 289.5,392.1 245.9,257.9" fill="none" stroke="#2c3566" stroke-width="1"/>
+<polygon points="360.0,135.0 512.2,245.6 454.0,424.4 266.0,424.4 207.8,245.6" fill="none" stroke="#2c3566" stroke-width="1"/>
+<line x1="360" y1="295" x2="360.0" y2="135.0" stroke="#2c3566"/>
+<line x1="360" y1="295" x2="512.2" y2="245.6" stroke="#2c3566"/>
+<line x1="360" y1="295" x2="454.0" y2="424.4" stroke="#2c3566"/>
+<line x1="360" y1="295" x2="266.0" y2="424.4" stroke="#2c3566"/>
+<line x1="360" y1="295" x2="207.8" y2="245.6" stroke="#2c3566"/>
+<polygon points="360.0,135.0 490.9,252.5 400.4,350.7 293.2,386.9 276.3,267.8" fill="#7c93ff" fill-opacity="0.28" stroke="#8fa2ff" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="360.0" cy="135.0" r="5" fill="#8fa2ff"/>
+<text x="360.0" y="107.0" text-anchor="middle" font-family="'Segoe UI',system-ui,-apple-system,Arial,sans-serif" font-size="14" font-weight="600" fill="#e6edf3">AI tools &amp; RAG</text>
+<text x="360.0" y="123.0" text-anchor="middle" font-family="'Segoe UI',system-ui,-apple-system,Arial,sans-serif" font-size="12" fill="#a5b4fc">459 commits · 6 repos</text>
+<circle cx="490.9" cy="252.5" r="5" fill="#8fa2ff"/>
+<text x="533.1" y="238.8" text-anchor="start" font-family="'Segoe UI',system-ui,-apple-system,Arial,sans-serif" font-size="14" font-weight="600" fill="#e6edf3">Windows &amp; .NET apps</text>
+<text x="533.1" y="254.8" text-anchor="start" font-family="'Segoe UI',system-ui,-apple-system,Arial,sans-serif" font-size="12" fill="#a5b4fc">200 commits · 3 repos</text>
+<circle cx="400.4" cy="350.7" r="5" fill="#8fa2ff"/>
+<text x="467.0" y="456.2" text-anchor="start" font-family="'Segoe UI',system-ui,-apple-system,Arial,sans-serif" font-size="14" font-weight="600" fill="#e6edf3">Infra &amp; delivery</text>
+<text x="467.0" y="472.2" text-anchor="start" font-family="'Segoe UI',system-ui,-apple-system,Arial,sans-serif" font-size="12" fill="#a5b4fc">13 commits · 2 repos</text>
+<circle cx="293.2" cy="386.9" r="5" fill="#8fa2ff"/>
+<text x="253.0" y="456.2" text-anchor="end" font-family="'Segoe UI',system-ui,-apple-system,Arial,sans-serif" font-size="14" font-weight="600" fill="#e6edf3">Real-time messaging</text>
+<text x="253.0" y="472.2" text-anchor="end" font-family="'Segoe UI',system-ui,-apple-system,Arial,sans-serif" font-size="12" fill="#a5b4fc">78 commits · 6 repos</text>
+<circle cx="276.3" cy="267.8" r="5" fill="#8fa2ff"/>
+<text x="186.9" y="238.8" text-anchor="end" font-family="'Segoe UI',system-ui,-apple-system,Arial,sans-serif" font-size="14" font-weight="600" fill="#e6edf3">Remote desktop &amp; media</text>
+<text x="186.9" y="254.8" text-anchor="end" font-family="'Segoe UI',system-ui,-apple-system,Arial,sans-serif" font-size="12" fill="#a5b4fc">29 commits · 4 repos</text>
+<text x="360" y="526" text-anchor="middle" font-family="'Segoe UI',system-ui,-apple-system,Arial,sans-serif" font-size="11" fill="#a5b4fc">axis = 100 × ln(1 + commits) / ln(1 + commits of the busiest axis); each repo counted once</text>
+</svg>

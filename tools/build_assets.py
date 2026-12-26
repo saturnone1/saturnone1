@@ -32,10 +32,9 @@ LANGS = [("C#", 11, "#9b6cf0"), ("C++", 4, "#f34b7d"), ("PowerShell", 2, "#3b82f
          ("TypeScript", 1, "#3178c6"), ("Go", 1, "#00add8"), ("Python", 1, "#facc15"),
          ("No language detected", 1, "#8b949e")]
 
-THEMES = {
-    "light": dict(bg="#ffffff", fg="#1f2328", mute="#59636e", grid="#d1d9e0", fill="#4f6bff", ring="#4f6bff"),
-    "dark": dict(bg="#0d1117", fg="#e6edf3", mute="#9198a1", grid="#30363d", fill="#7c93ff", ring="#7c93ff"),
-}
+# One dark card that reads on both GitHub themes (no <picture> / media queries).
+CARD = dict(bg="#0f1530", fg="#e6edf3", mute="#a5b4fc", grid="#2c3566", fill="#7c93ff", ring="#8fa2ff")
+THEMES = {"card": CARD}
 FONT = "font-family=\"'Segoe UI',system-ui,-apple-system,Arial,sans-serif\""
 
 
@@ -54,7 +53,7 @@ def radar(theme):
     pt = lambda i, r: (cx + r * math.cos(ang[i]), cy + r * math.sin(ang[i]))
     s = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 540" width="720" height="540" role="img" '
          f'aria-label="Radar chart of commits per focus area in the last 12 months">',
-         f'<rect width="720" height="540" rx="16" fill="{t["bg"]}"/>',
+         f'<rect width="720" height="540" rx="16" fill="{t["bg"]}" stroke="#2c3566"/>',
          f'<text x="360" y="34" text-anchor="middle" {FONT} font-size="18" font-weight="700" fill="{t["fg"]}">Where my commits went</text>',
          f'<text x="360" y="54" text-anchor="middle" {FONT} font-size="12" fill="{t["mute"]}">public repositories, last 12 months, log-scaled</text>']
     for k in (25, 50, 75, 100):
@@ -83,7 +82,7 @@ def languages(theme):
     total = sum(n for _, n, _ in LANGS)
     W, x0, bw = 720, 40, 640
     s = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} 190" width="{W}" height="190" role="img" aria-label="Primary language of featured repositories">',
-         f'<rect width="{W}" height="190" rx="16" fill="{t["bg"]}"/>',
+         f'<rect width="{W}" height="190" rx="16" fill="{t["bg"]}" stroke="#2c3566"/>',
          f'<text x="{x0}" y="38" {FONT} font-size="18" font-weight="700" fill="{t["fg"]}">Languages across featured repositories</text>',
          f'<text x="{x0}" y="58" {FONT} font-size="12" fill="{t["mute"]}">GitHub primary language per repository ({total} repos), not lines of code</text>',
          f'<clipPath id="c{theme}"><rect x="{x0}" y="74" width="{bw}" height="18" rx="9"/></clipPath><g clip-path="url(#c{theme})">']
@@ -98,6 +97,39 @@ def languages(theme):
         ly = 124 + (i // 4) * 28
         s.append(f'<circle cx="{lx + 6}" cy="{ly - 4}" r="6" fill="{col}"/>')
         s.append(f'<text x="{lx + 18}" y="{ly}" {FONT} font-size="13" fill="{t["fg"]}">{name} <tspan fill="{t["mute"]}">{n}</tspan></text>')
+    s.append("</svg>")
+    return "\n".join(s)
+
+
+TIMELINE = {
+    "en": ("2026 timeline", "Repository creation dates; December shows the latest merged work", [
+        ("May – Jun", ["Cline for VS 2022", "VS MCP server", "MCP server bundle", "DDS libraries"]),
+        ("Jul – Aug", ["LIGClaw", "RAGFlow-LIG", "Signal Forge", "Neuxs-Gitea", "StockTrader"]),
+        ("Oct – Nov", ["Selene and Helios", "DesktopSplitter", "DnA Office"]),
+        ("Dec", ["Selene and Helios rebrand", "Signal Forge Rust rewrite"])]),
+    "ko": ("2026 타임라인", "저장소 생성일 기준, 12월은 최근 병합된 작업", [
+        ("5~6월", ["Cline for VS 2022", "VS MCP 서버", "MCP 서버 번들", "DDS 라이브러리"]),
+        ("7~8월", ["LIGClaw", "RAGFlow-LIG", "Signal Forge", "Neuxs-Gitea", "StockTrader"]),
+        ("10~11월", ["Selene과 Helios", "DesktopSplitter", "DnA Office"]),
+        ("12월", ["Selene과 Helios 리브랜드", "Signal Forge Rust 재작성"])]),
+}
+
+
+def timeline(data, lang):
+    t = CARD
+    title, sub, cols = data
+    font = "font-family=\"'Segoe UI','Malgun Gothic','Apple SD Gothic Neo','Noto Sans CJK KR',system-ui,Arial,sans-serif\""
+    s = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" width="720" height="330" role="img" aria-label="{title}">',
+         f'<rect width="720" height="330" rx="16" fill="{t["bg"]}" stroke="#2c3566"/>',
+         f'<text x="40" y="40" {font} font-size="18" font-weight="700" fill="{t["fg"]}">{title}</text>',
+         f'<text x="40" y="60" {font} font-size="12" fill="{t["mute"]}">{sub}</text>',
+         f'<line x1="40" y1="100" x2="680" y2="100" stroke="{t["ring"]}" stroke-width="2"/>']
+    for i, (h, items) in enumerate(cols):
+        x = 40 + i * 165
+        s.append(f'<circle cx="{x + 6}" cy="100" r="6" fill="{t["ring"]}"/>')
+        s.append(f'<text x="{x}" y="128" {font} font-size="14" font-weight="700" fill="{t["fg"]}">{h}</text>')
+        for j, it in enumerate(items):
+            s.append(f'<text x="{x}" y="{154 + j * 26}" {font} font-size="12" fill="{t["fg"]}">{it}</text>')
     s.append("</svg>")
     return "\n".join(s)
 
@@ -133,8 +165,10 @@ if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
     (OUT / "banner.svg").write_text(banner(), encoding="utf-8")
     for th in THEMES:
-        (OUT / f"radar-{th}.svg").write_text(radar(th), encoding="utf-8")
-        (OUT / f"languages-{th}.svg").write_text(languages(th), encoding="utf-8")
+        (OUT / "radar.svg").write_text(radar(th), encoding="utf-8")
+        (OUT / "languages.svg").write_text(languages(th), encoding="utf-8")
+    for lang, rows in TIMELINE.items():
+        (OUT / f"timeline-{lang}.svg").write_text(timeline(rows, lang), encoding="utf-8")
     totals, sc = scores()
     for a in AXES:
         print(a, totals[a], sc[a])
