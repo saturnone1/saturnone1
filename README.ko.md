@@ -1,70 +1,125 @@
 <p align="center">
-  <img src="assets/profile-banner.png" width="100%" alt="Abstract distributed systems and AI developer tooling network" />
+  <img src="assets/banner.svg" width="100%" alt="saturnone1: 원격 데스크톱, 실시간 메시징, AI 개발자 도구" />
 </p>
-
-<h1 align="center">saturnone1</h1>
 
 <p align="center"><strong>한국어</strong> · <a href="README.md">English</a></p>
 
 <p align="center">
-  <strong>AI 개발자 도구와 분산 시스템을 만드는 Windows &amp; .NET 엔지니어</strong><br />
-  Visual Studio 확장 · MCP 연동 · DDS · NATS · gRPC · RAG
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/.NET-512BD4?style=for-the-badge&amp;logo=dotnet&amp;logoColor=white" alt=".NET" />
-  <img src="https://img.shields.io/badge/C%23-512BD4?style=for-the-badge&amp;logo=csharp&amp;logoColor=white" alt="C#" />
-  <img src="https://img.shields.io/badge/Visual_Studio-5C2D91?style=for-the-badge&amp;logo=visualstudio&amp;logoColor=white" alt="Visual Studio" />
-  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&amp;logo=typescript&amp;logoColor=white" alt="TypeScript" />
-  <img src="https://img.shields.io/badge/Node.js-339933?style=for-the-badge&amp;logo=nodedotjs&amp;logoColor=white" alt="Node.js" />
+  <img src="https://img.shields.io/badge/C%23_/_.NET-512BD4?style=for-the-badge&amp;logo=dotnet&amp;logoColor=white" alt="C# and .NET" />
   <img src="https://img.shields.io/badge/C%2B%2B-00599C?style=for-the-badge&amp;logo=cplusplus&amp;logoColor=white" alt="C++" />
+  <img src="https://img.shields.io/badge/Rust-B7410E?style=for-the-badge&amp;logo=rust&amp;logoColor=white" alt="Rust" />
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&amp;logo=typescript&amp;logoColor=white" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/Go-00ADD8?style=for-the-badge&amp;logo=go&amp;logoColor=white" alt="Go" />
+  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&amp;logo=python&amp;logoColor=white" alt="Python" />
 </p>
-
 <p align="center">
-  <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&amp;logo=python&amp;logoColor=white" alt="Python" />
+  <img src="https://img.shields.io/badge/Qt-41CD52?style=flat-square&amp;logo=qt&amp;logoColor=white" alt="Qt" />
+  <img src="https://img.shields.io/badge/Leptos-EF3939?style=flat-square" alt="Leptos" />
+  <img src="https://img.shields.io/badge/Blazor-512BD4?style=flat-square&amp;logo=blazor&amp;logoColor=white" alt="Blazor" />
+  <img src="https://img.shields.io/badge/RTI_Connext_DDS-0F6CBD?style=flat-square" alt="RTI Connext DDS" />
+  <img src="https://img.shields.io/badge/MCP-7C3AED?style=flat-square" alt="Model Context Protocol" />
+  <img src="https://img.shields.io/badge/RAG-0EA5E9?style=flat-square" alt="Retrieval-augmented generation" />
   <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&amp;logo=docker&amp;logoColor=white" alt="Docker" />
   <img src="https://img.shields.io/badge/Kubernetes-326CE5?style=flat-square&amp;logo=kubernetes&amp;logoColor=white" alt="Kubernetes" />
-  <img src="https://img.shields.io/badge/MCP-7C3AED?style=flat-square" alt="Model Context Protocol" />
-  <img src="https://img.shields.io/badge/DDS-00A6A6?style=flat-square" alt="Data Distribution Service" />
-  <img src="https://img.shields.io/badge/gRPC-244C5A?style=flat-square&amp;logo=grpc&amp;logoColor=white" alt="gRPC" />
+  <img src="https://img.shields.io/badge/Helm-0F1689?style=flat-square&amp;logo=helm&amp;logoColor=white" alt="Helm" />
+  <img src="https://img.shields.io/badge/Visual_Studio-5C2D91?style=flat-square&amp;logo=visualstudio&amp;logoColor=white" alt="Visual Studio" />
 </p>
 
-## 관심 분야
+원격 머신 작업, 시스템 간 메시지 전달, AI 코딩을 위한 도구를 만듭니다.
+대부분 폐쇄망(오프라인)에서 돌아가므로 인터넷 없이도 재현 가능하게 빌드하고 패키징합니다.
 
-| AI 개발자 도구 | 분산 시스템 | 엔지니어링 전달 |
+## 대표 프로젝트: 폐쇄망 원격 데스크톱
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/saturnone1/Selene"><img src="assets/projects/selene-icon.png" width="72" align="left" alt="Selene 아이콘" /></a>
+      <h3><a href="https://github.com/saturnone1/Selene">Selene</a></h3>
+      <sub>Moonlight 클라이언트 · C++ / Qt / Rust</sub><br /><br />
+      멀티 호스트 워크스페이스를 갖춘 게임·데스크톱 스트리밍 클라이언트입니다. 1~9개 창에 PC와 웹 페이지를 함께 띄우고, 텍스트 클립보드 교환, 한국어 UI, 오프라인 PC용 Windows 패키징을 제공합니다.
+      <br /><br />
+      <a href="https://github.com/saturnone1/Selene"><img src="assets/projects/selene-studio.png" alt="Selene Studio 화면: 하나를 크게 보고 나머지는 띠로 배치 (예시 콘텐츠)" /></a>
+      <br /><sub>Studio 화면. 실제 원격 화면이 아닌 예시 콘텐츠입니다.</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://github.com/saturnone1/Helios"><img src="assets/projects/helios-icon.png" width="72" align="left" alt="Helios 아이콘" /></a>
+      <h3><a href="https://github.com/saturnone1/Helios">Helios</a></h3>
+      <sub>Sunshine 호스트 · C++</sub><br /><br />
+      Moonlight 클라이언트용 자체 호스팅 스트림 호스트입니다. Windows와 Linux X11의 로그인 화면 호스팅, 클립보드 교환, 폐쇄망 프로필, 더 엄격한 페어링 클라이언트 처리를 더했습니다.
+      <br /><br />
+      <a href="https://github.com/saturnone1/Helios"><img src="assets/projects/helios-home.png" alt="Helios 웹 UI 홈 화면" /></a>
+      <br /><sub>웹 UI 홈. 라이선스·고지는 인터넷 없이 볼 수 있습니다.</sub>
+    </td>
+  </tr>
+</table>
+
+> Selene과 Helios는 [Moonlight](https://github.com/moonlight-stream/moonlight-qt)와 [Sunshine](https://github.com/LizardByte/Sunshine)의 비공식 GPL-3.0 포크입니다. 코드 대부분은 여전히 업스트림 것이며, 달라진 점은 각 저장소 README에 정리했습니다.
+
+## 지금 만드는 것
+
+| | 프로젝트 | 상태 |
 | --- | --- | --- |
-| Visual Studio 확장, 로컬 우선 어시스턴트, MCP 서버, RAG 서비스 | DDS/RTPS, NATS, gRPC, 실시간 메시징, Kubernetes 네트워킹 | 재현 가능한 빌드, 오프라인 배포, 검증 자동화, 명시적 아키텍처 |
+| 🦀 | **[Signal Forge](https://github.com/saturnone1/Signal-Forge)** | 메시지를 발행·구독·확인하는 워크벤치. **Rust로 재작성 중**입니다(DDS·TCP·UDP 크레이트 구현, UI는 Leptos 예정). 현재 동작하는 웹 앱은 **[`legacy/`](https://github.com/saturnone1/Signal-Forge/tree/HEAD/legacy)의 .NET 9 + Blazor 버전**입니다. |
+| 🔎 | **[RAGFlow-LIG](https://github.com/saturnone1/RAGFlow-LIG)** | 폐쇄망용 RAGFlow v1.1.0 커스터마이징. Docker Compose·Helm 배포, 오프라인 이미지 반입, 한국어 UI, 업로더 PC에서 도는 OCR, 관리용 MCP 어댑터. |
+| 🧰 | **[AI-Dev-Environment](https://github.com/saturnone1/AI-Dev-Environment)** | 새로 공개: AI 보조 개발 환경(에이전트 CLI, MCP 서버) 부트스트랩. |
 
-## 대표 프로젝트
+## 한눈에 보기
 
-| 프로젝트 | 보여 주는 것 |
-| --- | --- |
-| **[Signal Forge](https://github.com/saturnone1/Signal-Forge)** | DDSClient 기반 웹 DDS 작업 도구: 메시지 모듈, 토픽/QoS 설정, 발행/구독 워크플로. |
-| **[Cline for Visual Studio 2022](https://github.com/saturnone1/Cline_for_VisualStudio_2022_17.12)** | VSIX 호스트, WebView2 UI, Node.js 사이드카를 갖추고 Visual Studio 17.0·17.12용 패키징을 공유하는 Cline 스타일 AI 코딩 에이전트. |
-| **[VS MCP Server for Visual Studio 2022](https://github.com/saturnone1/vs_2022_mcp)** | Visual Studio 2022 17.12와 .NET 9용으로 옮긴 MCP 서버 포트. |
-| **[MCP Server Bundle](https://github.com/saturnone1/MCP-Servers-LIG)** | 개발 도구, 데이터베이스, 인프라, Windows 엔지니어링 애플리케이션을 다루는 C#/.NET MCP 서버 모음. |
-| **[DDS Discovery Service](https://github.com/saturnone1/DDS_Discovery_Service)** | 멀티캐스트 디스커버리가 불안정한 Kubernetes 네트워크에서 RTI Connext DDS 참가자를 위한 Active-Active RTPS/SPDP 릴레이. |
-| **[LIGClaw](https://github.com/saturnone1/LIGClaw)** | v0.6.0 Windows 어시스턴트 개발 기준선: 대화, 승인된 Windows 도구, 로컬 메모리/작업, Desktop이 소유한 JSON-RPC 경계 위의 MCP. 베타 릴리스 게이트와 의존성 출처는 저장소에 문서화되어 있습니다. |
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/radar-dark.svg" />
+    <img src="assets/radar-light.svg" width="640" alt="레이더 차트: 최근 12개월 분야별 커밋. AI 도구·RAG 459, Windows·.NET 앱 200, 실시간 메시징 78, 원격 데스크톱·미디어 29, 인프라·배포 13." />
+  </picture>
+</p>
 
-## 더 많은 작업
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/languages-dark.svg" />
+    <img src="assets/languages-light.svg" width="640" alt="소개한 저장소의 주 언어: C# 11, C++ 4, PowerShell 2, TypeScript 1, Go 1, Python 1, 감지 안 됨 1." />
+  </picture>
+</p>
+
+<sub>두 차트는 공개 GitHub 데이터(2026-12-27 기준)로 [`tools/build_assets.py`](tools/build_assets.py)가 생성합니다. 포크가 아닌 저장소 21개, 2025-12-27 이후 이 계정이 작성한 커밋 779개입니다. 레이더 반지름 = 100 × ln(1 + 커밋) / ln(1 + 가장 큰 축의 커밋)이며, 작은 분야도 보이도록 로그 스케일을 썼습니다. 실제 커밋 수는 차트에 적혀 있습니다. 포크와 이력 없는 스냅샷 저장소는 제외했습니다. 차트 안의 글은 영어입니다.</sub>
+
+## 분야별 작업
 
 | 분야 | 프로젝트 |
 | --- | --- |
-| 오프라인 원격 데스크톱 | [Selene](https://github.com/saturnone1/Selene) — 오프라인 원격 데스크톱과 멀티 호스트 워크스페이스용 Moonlight 클라이언트 · [Helios](https://github.com/saturnone1/Helios) — 오프라인 원격 데스크톱과 설정 가능한 Linux 디스플레이 해상도를 지원하는 Sunshine 서버 · [DesktopSplitter](https://github.com/saturnone1/DesktopSplitter) — 물리 모니터 하나를 실제 가상 모니터로 분할(IddCx) |
-| DDS | [DDSClient](https://github.com/saturnone1/DDSClient) — C#·C++ DDS 라이브러리, CLI, 메시지 모듈 생성, 오프라인 빌드 패키징 · [DDS_Nuget](https://github.com/saturnone1/DDS_Nuget), [DDS_CPP](https://github.com/saturnone1/DDS_CPP) — C#·C++ 하위 모듈 |
-| RAG·지식 | [RAGFlow-LIG](https://github.com/saturnone1/RAGFlow-LIG) — 폐쇄망 배포용 RAGFlow v1.1.0 커스터마이징 · [Link16 RAG](https://github.com/saturnone1/Link16_RAG) — SQLite 기반 검색의 .NET 9 REST RAG 서비스 |
-| Office·트레이딩 | [DnA Office](https://github.com/saturnone1/dna-office) — Excel/Word/PowerPoint AI 애드인(AGPL-3.0) · [StockTrader](https://github.com/saturnone1/stock-trader) — Svelte UI를 갖춘 .NET 10 전략 백테스트·트레이딩 앱 |
-| 폐쇄망 플랫폼·HLA | [Neuxs-Gitea](https://github.com/saturnone1/Neuxs-Gitea) — Gitea + Harbor 폐쇄망 플랫폼 · [MAKRTI Client](https://github.com/saturnone1/MAKRTI_Client) — C++17/C# HLA 클라이언트 골격(Apache-2.0) |
-| 유틸리티·표준 | [antiblocker](https://github.com/saturnone1/antiblocker) — 비밀번호 보호 다운로드 프록시 · [VNC_Window](https://github.com/saturnone1/VNC_Window) — 브라우저 원격 보기 프로토타입 · [Engineering Standards](https://github.com/saturnone1/Engineering-Standards) — 재사용 PR 정책 워크플로 |
-| 보관 | [TurtleBot3 강화학습 주행](https://github.com/saturnone1/TurtleBot3-Navigation-by-QLearning-SARSA-DQN) · [System Control Dashboard](https://github.com/saturnone1/System-Control-Dashboard---WinUI) · [SQL_Researcher](https://github.com/saturnone1/SQL_Researcher.github.io) · [saturnone1.github.io](https://github.com/saturnone1/saturnone1.github.io) |
+| **원격 데스크톱·미디어** | [Selene](https://github.com/saturnone1/Selene) · [Helios](https://github.com/saturnone1/Helios) · [DesktopSplitter](https://github.com/saturnone1/DesktopSplitter) (9슬롯 디스플레이 레이아웃, 멀티 모니터 안정성) · [VNC_Window](https://github.com/saturnone1/VNC_Window) (브라우저 원격 보기 프로토타입) |
+| **실시간 메시징** | [Signal Forge](https://github.com/saturnone1/Signal-Forge) · [DDSClient](https://github.com/saturnone1/DDSClient)와 [DDS_Nuget](https://github.com/saturnone1/DDS_Nuget)(.NET)·[DDS_CPP](https://github.com/saturnone1/DDS_CPP)(C++20) · [DDS Discovery Service](https://github.com/saturnone1/DDS_Discovery_Service) (Kubernetes용 RTPS/SPDP 릴레이) · [MAKRTI Client](https://github.com/saturnone1/MAKRTI_Client) (HLA 클라이언트 코어) |
+| **AI 도구·RAG** | [Cline for Visual Studio 2022](https://github.com/saturnone1/Cline_for_VisualStudio_2022_17.12) · [LIGClaw](https://github.com/saturnone1/LIGClaw) (로컬 우선 Windows 어시스턴트) · [MCP Server Bundle](https://github.com/saturnone1/MCP-Servers-LIG) · [VS MCP Server](https://github.com/saturnone1/vs_2022_mcp) · [RAGFlow-LIG](https://github.com/saturnone1/RAGFlow-LIG) · [Link16 RAG](https://github.com/saturnone1/Link16_RAG) |
+| **Windows·.NET 앱** | [StockTrader](https://github.com/saturnone1/stock-trader) (전략 백테스트, Blazor) · [DnA Office](https://github.com/saturnone1/dna-office) (Office AI 애드인, AGPL-3.0 포크) · [antiblocker](https://github.com/saturnone1/antiblocker) (SSRF 방어가 있는 다운로드 프록시) |
+| **인프라·배포** | [Neuxs-Gitea](https://github.com/saturnone1/Neuxs-Gitea) (폐쇄망용 Nexus 번들) · [Engineering Standards](https://github.com/saturnone1/Engineering-Standards) (재사용 PR 검사) |
+
+## 2026 타임라인
+
+GitHub 저장소 생성일 기준이며, 12월에는 최근 병합된 작업을 적었습니다.
+
+```mermaid
+timeline
+    title 공개 저장소, 2026
+    5~6월 : Cline for Visual Studio 2022 : VS MCP 서버 : MCP 서버 번들 : DDS 라이브러리
+    7~8월 : LIGClaw : RAGFlow-LIG : Signal Forge : Neuxs-Gitea : StockTrader
+    10~11월 : Selene과 Helios : DesktopSplitter : DnA Office
+    12월 : Selene과 Helios 리브랜드 : Signal Forge Rust 재작성
+```
+
+## 포크와 기여
+
+기여나 로컬 커스터마이징을 위해 포크해 둔 업스트림 프로젝트입니다. 제가 만든 것이 아닙니다.
+
+[artifact-keeper](https://github.com/saturnone1/artifact-keeper)와 [artifact-keeper-web](https://github.com/saturnone1/artifact-keeper-web) (아티팩트 레지스트리) · [AutoRAG](https://github.com/saturnone1/AutoRAG) (로컬 RAG) · [moonlight-common-c](https://github.com/saturnone1/moonlight-common-c) (GameStream 프로토콜 코어) · [qmdnsengine](https://github.com/saturnone1/qmdnsengine) (Qt용 mDNS)
+
+<details>
+<summary>보관: 오래된 학습·보관 프로젝트</summary>
+
+[TurtleBot3 강화학습 내비게이션](https://github.com/saturnone1/TurtleBot3-Navigation-by-QLearning-SARSA-DQN) · [System Control Dashboard](https://github.com/saturnone1/System-Control-Dashboard---WinUI) · [SQL_Researcher](https://github.com/saturnone1/SQL_Researcher.github.io) · [saturnone1.github.io](https://github.com/saturnone1/saturnone1.github.io) · [Cline for VS 2022 (17.0, 이전 버전)](https://github.com/saturnone1/Cline_for_VisualStudio_2022_17.0)
+
+</details>
 
 ## 만드는 방식
 
-- 런타임 경계를 명시하고 구성 요소를 독립적으로 테스트할 수 있게 유지합니다.
-- 특정 PC 설정보다 재현 가능한 오프라인 친화 빌드를 우선합니다.
-- 검증, 패키징, 운영 문서를 제품 기능으로 다룹니다.
-- 프로젝트 이력을 보존하면서 현재 소유와 호환 범위를 분명히 합니다.
-
-<p align="center">
-  <sub>IDE, AI 에이전트, 실시간 분산 시스템이 만나는 지점에서 실용적인 도구를 만듭니다.</sub>
-</p>
+- 런타임 경계를 분명히 하고 구성 요소를 따로 테스트할 수 있게 둡니다.
+- 특정 머신에 묶인 설정보다 재현 가능한 오프라인 친화 빌드를 택합니다.
+- 검증, 패키징, 운영 문서도 제품의 일부로 다룹니다.
+- 확인하지 못한 것은 그렇다고 적습니다. Helios README는 속도를 측정한 적이 없어 성능 우위를 주장하지 않는다고 밝힙니다.
