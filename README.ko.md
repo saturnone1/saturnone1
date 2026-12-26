@@ -96,12 +96,34 @@
 GitHub 저장소 생성일 기준이며, 12월에는 최근 병합된 작업을 적었습니다.
 
 ```mermaid
-timeline
-    title 공개 저장소, 2026
-    5~6월 : Cline for Visual Studio 2022 : VS MCP 서버 : MCP 서버 번들 : DDS 라이브러리
-    7~8월 : LIGClaw : RAGFlow-LIG : Signal Forge : Neuxs-Gitea : StockTrader
-    10~11월 : Selene과 Helios : DesktopSplitter : DnA Office
-    12월 : Selene과 Helios 리브랜드 : Signal Forge Rust 재작성
+flowchart LR
+    subgraph P0["5~6월"]
+        direction TB
+        P0_0["Cline for Visual Studio 2022"]
+        P0_1["VS MCP 서버"]
+        P0_2["MCP 서버 번들"]
+        P0_3["DDS 라이브러리"]
+    end
+    subgraph P1["7~8월"]
+        direction TB
+        P1_0["LIGClaw"]
+        P1_1["RAGFlow-LIG"]
+        P1_2["Signal Forge"]
+        P1_3["Neuxs-Gitea"]
+        P1_4["StockTrader"]
+    end
+    subgraph P2["10~11월"]
+        direction TB
+        P2_0["Selene과 Helios"]
+        P2_1["DesktopSplitter"]
+        P2_2["DnA Office"]
+    end
+    subgraph P3["12월"]
+        direction TB
+        P3_0["Selene과 Helios 리브랜드"]
+        P3_1["Signal Forge Rust 재작성"]
+    end
+    P0 --> P1 --> P2 --> P3
 ```
 
 ## 포크와 기여

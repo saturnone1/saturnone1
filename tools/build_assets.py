@@ -71,7 +71,7 @@ def radar(theme):
         lx, ly = pt(i, R + 22)
         anchor = "middle" if abs(math.cos(ang[i])) < 0.2 else ("start" if math.cos(ang[i]) > 0 else "end")
         dy = -6 if math.sin(ang[i]) < -0.5 else (14 if math.sin(ang[i]) > 0.5 else 0)
-        s.append(f'<text x="{lx:.1f}" y="{ly + dy:.1f}" text-anchor="{anchor}" {FONT} font-size="14" font-weight="600" fill="{t["fg"]}">{n}</text>')
+        s.append(f'<text x="{lx:.1f}" y="{ly + dy:.1f}" text-anchor="{anchor}" {FONT} font-size="14" font-weight="600" fill="{t["fg"]}">{n.replace("&","&amp;")}</text>')
         s.append(f'<text x="{lx:.1f}" y="{ly + dy + 16:.1f}" text-anchor="{anchor}" {FONT} font-size="12" fill="{t["mute"]}">{totals[n]} commits · {len(AXES[n])} repos</text>')
     s.append(f'<text x="360" y="486" text-anchor="middle" {FONT} font-size="11" fill="{t["mute"]}">axis = 100 × ln(1 + commits) / ln(1 + commits of the busiest axis); each repo counted once</text>')
     s.append("</svg>")

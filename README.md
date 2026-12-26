@@ -96,12 +96,34 @@ Most of it runs on closed (offline) networks, so builds are reproducible and pac
 Repository creation dates on GitHub; December shows the latest merged work.
 
 ```mermaid
-timeline
-    title Public repositories, 2026
-    May - Jun : Cline for Visual Studio 2022 : VS MCP server : MCP server bundle : DDS libraries
-    Jul - Aug : LIGClaw : RAGFlow-LIG : Signal Forge : Neuxs-Gitea : StockTrader
-    Oct - Nov : Selene and Helios : DesktopSplitter : DnA Office
-    Dec : Selene and Helios rebrand : Signal Forge Rust rewrite
+flowchart LR
+    subgraph P0["May – Jun"]
+        direction TB
+        P0_0["Cline for Visual Studio 2022"]
+        P0_1["VS MCP server"]
+        P0_2["MCP server bundle"]
+        P0_3["DDS libraries"]
+    end
+    subgraph P1["Jul – Aug"]
+        direction TB
+        P1_0["LIGClaw"]
+        P1_1["RAGFlow-LIG"]
+        P1_2["Signal Forge"]
+        P1_3["Neuxs-Gitea"]
+        P1_4["StockTrader"]
+    end
+    subgraph P2["Oct – Nov"]
+        direction TB
+        P2_0["Selene and Helios"]
+        P2_1["DesktopSplitter"]
+        P2_2["DnA Office"]
+    end
+    subgraph P3["Dec"]
+        direction TB
+        P3_0["Selene and Helios rebrand"]
+        P3_1["Signal Forge Rust rewrite"]
+    end
+    P0 --> P1 --> P2 --> P3
 ```
 
 ## Forks and contributions
