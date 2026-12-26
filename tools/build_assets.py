@@ -49,12 +49,12 @@ def radar(theme):
     t = THEMES[theme]
     totals, sc = scores()
     names = list(AXES)
-    cx, cy, R = 360, 255, 165
+    cx, cy, R = 360, 295, 160
     ang = [-math.pi / 2 + i * 2 * math.pi / len(names) for i in range(len(names))]
     pt = lambda i, r: (cx + r * math.cos(ang[i]), cy + r * math.sin(ang[i]))
-    s = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 500" width="720" height="500" role="img" '
+    s = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 540" width="720" height="540" role="img" '
          f'aria-label="Radar chart of commits per focus area in the last 12 months">',
-         f'<rect width="720" height="500" rx="16" fill="{t["bg"]}"/>',
+         f'<rect width="720" height="540" rx="16" fill="{t["bg"]}"/>',
          f'<text x="360" y="34" text-anchor="middle" {FONT} font-size="18" font-weight="700" fill="{t["fg"]}">Where my commits went</text>',
          f'<text x="360" y="54" text-anchor="middle" {FONT} font-size="12" fill="{t["mute"]}">public repositories, last 12 months, log-scaled</text>']
     for k in (25, 50, 75, 100):
@@ -73,7 +73,7 @@ def radar(theme):
         dy = -6 if math.sin(ang[i]) < -0.5 else (14 if math.sin(ang[i]) > 0.5 else 0)
         s.append(f'<text x="{lx:.1f}" y="{ly + dy:.1f}" text-anchor="{anchor}" {FONT} font-size="14" font-weight="600" fill="{t["fg"]}">{n.replace("&","&amp;")}</text>')
         s.append(f'<text x="{lx:.1f}" y="{ly + dy + 16:.1f}" text-anchor="{anchor}" {FONT} font-size="12" fill="{t["mute"]}">{totals[n]} commits · {len(AXES[n])} repos</text>')
-    s.append(f'<text x="360" y="486" text-anchor="middle" {FONT} font-size="11" fill="{t["mute"]}">axis = 100 × ln(1 + commits) / ln(1 + commits of the busiest axis); each repo counted once</text>')
+    s.append(f'<text x="360" y="526" text-anchor="middle" {FONT} font-size="11" fill="{t["mute"]}">axis = 100 × ln(1 + commits) / ln(1 + commits of the busiest axis); each repo counted once</text>')
     s.append("</svg>")
     return "\n".join(s)
 
