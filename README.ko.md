@@ -59,7 +59,7 @@
 
 | | 프로젝트 | 상태 |
 | --- | --- | --- |
-| 🦀 | **[Signal Forge](https://github.com/saturnone1/Signal-Forge)** | 메시지를 발행·구독·확인하는 워크벤치. **Rust로 재작성 중**입니다(DDS·TCP·UDP 크레이트 구현, UI는 Leptos 예정). 현재 동작하는 웹 앱은 **[`legacy/`](https://github.com/saturnone1/Signal-Forge/tree/HEAD/legacy)의 .NET 9 + Blazor 버전**입니다. |
+| 🦀 | **[HORAI](https://github.com/saturnone1/HORAI)** | 메시지를 발행·구독·확인하는 워크벤치. **Rust로 재작성 중**입니다(DDS·TCP·UDP 크레이트 구현, UI는 Leptos 예정). 현재 동작하는 웹 앱은 **[`legacy/`](https://github.com/saturnone1/HORAI/tree/HEAD/legacy)의 .NET 9 + Blazor 버전**입니다. |
 | 🔎 | **[RAGFlow-LIG](https://github.com/saturnone1/RAGFlow-LIG)** | 폐쇄망용 RAGFlow v1.1.0 커스터마이징. Docker Compose·Helm 배포, 오프라인 이미지 반입, 한국어 UI, 업로더 PC에서 도는 OCR, 관리용 MCP 어댑터. |
 | 🧰 | **[AI-Dev-Environment](https://github.com/saturnone1/AI-Dev-Environment)** | 새로 공개: AI 보조 개발 환경(에이전트 CLI, MCP 서버) 부트스트랩. |
 
@@ -80,7 +80,7 @@
 | 분야 | 프로젝트 |
 | --- | --- |
 | **원격 데스크톱·미디어** | [Selene](https://github.com/saturnone1/Selene) · [Helios](https://github.com/saturnone1/Helios) · [DesktopSplitter](https://github.com/saturnone1/DesktopSplitter) (9슬롯 디스플레이 레이아웃, 멀티 모니터 안정성) · [VNC_Window](https://github.com/saturnone1/VNC_Window) (브라우저 원격 보기 프로토타입) |
-| **실시간 메시징** | [Signal Forge](https://github.com/saturnone1/Signal-Forge) · [DDSClient](https://github.com/saturnone1/DDSClient)와 [DDS_Nuget](https://github.com/saturnone1/DDS_Nuget)(.NET)·[DDS_CPP](https://github.com/saturnone1/DDS_CPP)(C++20) · [DDS Discovery Service](https://github.com/saturnone1/DDS_Discovery_Service) (Kubernetes용 RTPS/SPDP 릴레이) · [MAKRTI Client](https://github.com/saturnone1/MAKRTI_Client) (HLA 클라이언트 코어) |
+| **실시간 메시징** | [HORAI](https://github.com/saturnone1/HORAI) · [DDSClient](https://github.com/saturnone1/DDSClient)와 [DDS_Nuget](https://github.com/saturnone1/DDS_Nuget)(.NET)·[DDS_CPP](https://github.com/saturnone1/DDS_CPP)(C++20) · [DDS Discovery Service](https://github.com/saturnone1/DDS_Discovery_Service) (Kubernetes용 RTPS/SPDP 릴레이) · [MAKRTI Client](https://github.com/saturnone1/MAKRTI_Client) (HLA 클라이언트 코어) |
 | **AI 도구·RAG** | [Cline for Visual Studio 2022](https://github.com/saturnone1/Cline_for_VisualStudio_2022_17.12) · [LIGClaw](https://github.com/saturnone1/LIGClaw) (로컬 우선 Windows 어시스턴트) · [MCP Server Bundle](https://github.com/saturnone1/MCP-Servers-LIG) · [VS MCP Server](https://github.com/saturnone1/vs_2022_mcp) · [RAGFlow-LIG](https://github.com/saturnone1/RAGFlow-LIG) · [Link16 RAG](https://github.com/saturnone1/Link16_RAG) |
 | **Windows·.NET 앱** | [StockTrader](https://github.com/saturnone1/stock-trader) (전략 백테스트, Blazor) · [DnA Office](https://github.com/saturnone1/dna-office) (Office AI 애드인, AGPL-3.0 포크) · [antiblocker](https://github.com/saturnone1/antiblocker) (SSRF 방어가 있는 다운로드 프록시) |
 | **인프라·배포** | [Neuxs-Gitea](https://github.com/saturnone1/Neuxs-Gitea) (폐쇄망용 Nexus 번들) · [Engineering Standards](https://github.com/saturnone1/Engineering-Standards) (재사용 PR 검사) |
