@@ -26,6 +26,10 @@ jobs:
           readme = Path('README.md')
           assert readme.read_text(encoding='utf-8-sig').strip(), 'README is empty'
           PYCODE
+      - name: Verify generated assets match build_assets.py
+        run: |
+          python tools/build_assets.py
+          git diff --exit-code -- assets/
 
   ci-gate:
     name: CI Gate

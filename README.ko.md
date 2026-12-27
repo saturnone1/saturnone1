@@ -28,6 +28,25 @@
 원격 머신 작업, 시스템 간 메시지 전달, AI 코딩을 위한 도구를 만듭니다.
 대부분 폐쇄망(오프라인)에서 돌아가므로 인터넷 없이도 재현 가능하게 빌드하고 패키징합니다.
 
+## 학력·경력
+
+<table>
+  <tr>
+    <td width="17%" valign="top"><img src="assets/logos/hanyang-university.svg" width="140" alt="한양대학교 로고" /></td>
+    <td width="33%" valign="top">
+      <strong>학력</strong><br />
+      <a href="https://www.hanyang.ac.kr/">한양대학교 컴퓨터소프트웨어학과</a><br />
+      <sub>졸업</sub>
+    </td>
+    <td width="17%" valign="top"><img src="assets/logos/lig-defense-aerospace.svg" width="140" alt="LIG Defense &amp; Aerospace 로고" /></td>
+    <td width="33%" valign="top">
+      <strong>경력</strong><br />
+      <a href="https://www.ligdefenseaerospace.com/">LIG Defense &amp; Aerospace</a><br />
+      <img src="assets/icons/developer.svg" width="18" alt="개발자 아이콘" /> <sub>개발자로 근무 중</sub>
+    </td>
+  </tr>
+</table>
+
 ## 대표 프로젝트: 폐쇄망 원격 데스크톱
 
 <table>
@@ -63,17 +82,32 @@
 | 🔎 | **[RAGFlow-LIG](https://github.com/saturnone1/RAGFlow-LIG)** | 폐쇄망용 RAGFlow v1.1.0 커스터마이징. Docker Compose·Helm 배포, 오프라인 이미지 반입, 한국어 UI, 업로더 PC에서 도는 OCR, 관리용 MCP 어댑터. |
 | 🧰 | **[AI-Dev-Environment](https://github.com/saturnone1/AI-Dev-Environment)** | 새로 공개: AI 보조 개발 환경(에이전트 CLI, MCP 서버) 부트스트랩. |
 
+## GitHub 4분할 요약
+
+2×2 구성은 [github-profile-summary-cards](https://github.com/vn7n24fzkq/github-profile-summary-cards)의 네 카드(프로필 상세, 저장소별 언어, 커밋별 언어, 통계)를 따릅니다. 네 카드 모두 공개 `gh api` 데이터(2026-12-28 기준)로 [`tools/build_assets.py`](tools/build_assets.py)가 만든 정적·테마 독립 SVG입니다. 런타임 외부 이미지 서비스나 `<picture>` 테마 분기 없이 다크·라이트에서 모두 읽힙니다.
+
+<table>
+  <tr>
+    <td width="50%"><img src="assets/card-profile.svg" width="340" alt="프로필 상세: 최근 12개월 기여 2,289회, 공개 저장소 51개, 팔로워 2명, 팔로잉 6명" /></td>
+    <td width="50%"><img src="assets/card-repos-language.svg" width="340" alt="저장소별 언어: 공개 비포크 저장소 41개 중 C# 14, Rust 4, C++ 3, Python 3, HTML 3, TypeScript 2, 기타 12" /></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="assets/card-commit-language.svg" width="340" alt="커밋별 언어: C# 331, TypeScript 300, Rust 161, Go 49, C++ 28, PowerShell 18, 기타 8커밋" /></td>
+    <td width="50%"><img src="assets/card-stats.svg" width="340" alt="통계: 스타 2, 포크 1, 공개 저장소 51, 커밋 1,929, PR 289, 이슈 13" /></td>
+  </tr>
+</table>
+
 ## 한눈에 보기
 
 <p align="center">
-  <img src="assets/radar.svg" width="640" alt="레이더 차트: 최근 12개월 분야별 커밋. AI 도구·RAG 459, Windows·.NET 앱 200, 실시간 메시징 78, 원격 데스크톱·미디어 29, 인프라·배포 13." />
+  <img src="assets/radar.svg" width="640" alt="레이더 차트: 최근 12개월 분야별 커밋. AI 도구·RAG 461, Windows·.NET 앱 200, 실시간 메시징 108, 원격 데스크톱·미디어 113, 인프라·배포 13." />
 </p>
 
 <p align="center">
-  <img src="assets/languages.svg" width="640" alt="소개한 저장소의 주 언어: C# 11, C++ 4, PowerShell 2, TypeScript 1, Go 1, Python 1, 감지 안 됨 1." />
+  <img src="assets/languages.svg" width="640" alt="소개한 저장소의 주 언어: C# 10, C++ 3, PowerShell 2, Rust 2, TypeScript 1, Go 1, Python 1, 감지 안 됨 1." />
 </p>
 
-<sub>두 차트는 공개 GitHub 데이터(2026-12-27 기준)로 [`tools/build_assets.py`](tools/build_assets.py)가 생성합니다. 포크가 아닌 저장소 21개, 2025-12-27 이후 이 계정이 작성한 커밋 779개입니다. 레이더 반지름 = 100 × ln(1 + 커밋) / ln(1 + 가장 큰 축의 커밋)이며, 작은 분야도 보이도록 로그 스케일을 썼습니다. 실제 커밋 수는 차트에 적혀 있습니다. 포크와 이력 없는 스냅샷 저장소는 제외했습니다. 차트 안의 글은 영어입니다.</sub>
+<sub>두 차트는 공개 GitHub 데이터(2026-12-28 기준)로 [`tools/build_assets.py`](tools/build_assets.py)가 생성합니다. 소개한 비포크 저장소 21개, 2025-12-28 이후 이 계정이 작성한 커밋 895개입니다. 레이더 반지름 = 100 × ln(1 + 커밋) / ln(1 + 가장 큰 축의 커밋)이며, 작은 분야도 보이도록 로그 스케일을 썼습니다. 실제 커밋 수는 차트에 적혀 있습니다. 포크와 이력 없는 스냅샷 저장소는 제외했습니다. 차트 안의 글은 영어입니다.</sub>
 
 ## 분야별 작업
 
