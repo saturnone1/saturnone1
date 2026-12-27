@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 200" width="340" height="200" role="img" aria-label="Repos per language">
+<rect x="1" y="1" width="338" height="198" rx="14" fill="#0f1530" stroke="#2c3566"/>
+<circle cx="24" cy="27" r="5" fill="#7c93ff"/>
+<text x="36" y="32" font-family="'Segoe UI',system-ui,-apple-system,Arial,sans-serif" font-size="14" font-weight="700" fill="#e6edf3">Repos per language</text>
+<text x="22" y="49" font-family="'Segoe UI',system-ui,-apple-system,Arial,sans-serif" font-size="9.5" fill="#a5b4fc">41 public non-fork repositories</text>
+<path d="M82.7 77.0 A47 47 0 0 1 121.8 149.0 L106.6 139.4 A29 29 0 0 0 82.4 95.0 Z" fill="#7355dd"/>
+<path d="M121.1 150.1 A47 47 0 0 1 100.2 167.3 L93.2 150.7 A29 29 0 0 0 106.1 140.1 Z" fill="#dea584"/>
+<path d="M98.9 167.9 A47 47 0 0 1 79.1 170.9 L80.2 152.9 A29 29 0 0 0 92.4 151.1 Z" fill="#f34b7d"/>
+<path d="M77.7 170.8 A47 47 0 0 1 58.6 164.8 L67.6 149.1 A29 29 0 0 0 79.3 152.9 Z" fill="#3572a5"/>
+<path d="M57.4 164.0 A47 47 0 0 1 42.9 150.1 L57.9 140.1 A29 29 0 0 0 66.8 148.7 Z" fill="#e34c26"/>
+<path d="M42.2 149.0 A47 47 0 0 1 36.9 137.1 L54.2 132.1 A29 29 0 0 0 57.4 139.4 Z" fill="#3178c6"/>
+<path d="M36.5 135.8 A47 47 0 0 1 81.3 77.0 L81.6 95.0 A29 29 0 0 0 53.9 131.3 Z" fill="#64748b"/>
+<text x="82" y="124" text-anchor="middle" font-family="'Segoe UI',system-ui,-apple-system,Arial,sans-serif" font-size="17" font-weight="700" fill="#e6edf3">41</text>
+<text x="82" y="138" text-anchor="middle" font-family="'Segoe UI',system-ui,-apple-system,Arial,sans-serif" font-size="9" fill="#a5b4fc">repos</text>
+<circle cx="154" cy="71.5" r="4" fill="#7355dd"/>
+<text x="164" y="75" font-family="'Segoe UI',system-ui,-apple-system,Arial,sans-serif" font-size="10" fill="#e6edf3">C#</text>
+<text x="318" y="75" text-anchor="end" font-family="'Segoe UI',system-ui,-apple-system,Arial,sans-serif" font-size="10" fill="#a5b4fc">14</text>
+<circle cx="154" cy="88.5" r="4" fill="#dea584"/>
+<text x="164" y="92" font-family="'Segoe UI',system-ui,-apple-system,Arial,sans-serif" font-size="10" fill="#e6edf3">Rust</text>
+<text x="318" y="92" text-anchor="end" font-family="'Segoe UI',system-ui,-apple-system,Arial,sans-serif" font-size="10" fill="#a5b4fc">4</text>
+<circle cx="154" cy="105.5" r="4" fill="#f34b7d"/>
+<text x="164" y="109" font-family="'Segoe UI',system-ui,-apple-system,Arial,sans-serif" font-size="10" fill="#e6edf3">C++</text>
+<text x="318" y="109" text-anchor="end" font-family="'Segoe UI',system-ui,-apple-system,Arial,sans-serif" font-size="10" fill="#a5b4fc">3</text>
+<circle cx="154" cy="122.5" r="4" fill="#3572a5"/>
+<text x="164" y="126" font-family="'Segoe UI',system-ui,-apple-system,Arial,sans-serif" font-size="10" fill="#e6edf3">Python</text>
+<text x="318" y="126" text-anchor="end" font-family="'Segoe UI',system-ui,-apple-system,Arial,sans-serif" font-size="10" fill="#a5b4fc">3</text>
+<circle cx="154" cy="139.5" r="4" fill="#e34c26"/>
+<text x="164" y="143" font-family="'Segoe UI',system-ui,-apple-system,Arial,sans-serif" font-size="10" fill="#e6edf3">HTML</text>
+<text x="318" y="143" text-anchor="end" font-family="'Segoe UI',system-ui,-apple-system,Arial,sans-serif" font-size="10" fill="#a5b4fc">3</text>
+<circle cx="154" cy="156.5" r="4" fill="#3178c6"/>
+<text x="164" y="160" font-family="'Segoe UI',system-ui,-apple-system,Arial,sans-serif" font-size="10" fill="#e6edf3">TypeScript</text>
+<text x="318" y="160" text-anchor="end" font-family="'Segoe UI',system-ui,-apple-system,Arial,sans-serif" font-size="10" fill="#a5b4fc">2</text>
+<circle cx="154" cy="173.5" r="4" fill="#64748b"/>
+<text x="164" y="177" font-family="'Segoe UI',system-ui,-apple-system,Arial,sans-serif" font-size="10" fill="#e6edf3">Other</text>
+<text x="318" y="177" text-anchor="end" font-family="'Segoe UI',system-ui,-apple-system,Arial,sans-serif" font-size="10" fill="#a5b4fc">12</text>
+</svg>

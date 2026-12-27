@@ -1,47 +1,220 @@
 #!/usr/bin/env python3
-"""Regenerate the static SVGs under assets/ (banner, radar, language bar).
+"""Regenerate the static SVGs under assets/ (banner, 2x2 summary cards, radar,
+language bar, timeline, official school/company logo badges, developer icon).
 
-Numbers come from the GitHub API for public, non-fork repositories owned by
-saturnone1 (snapshot taken 2026-12-27). Commits are those authored by the
-saturnone1 account since 2025-12-27. Edit DATA below and re-run:
+Numbers come from the public GitHub API for saturnone1 (snapshot taken
+2026-12-28 via `gh api` / GraphQL). Commits are those authored by the
+saturnone1 account since 2025-12-28 on the default branch of the 21 featured
+public, non-fork repositories. Edit DATA below and re-run:
 
     python tools/build_assets.py
+
+The 2x2 summary cards follow the four-card layout popularized by
+vn7n24fzkq/github-profile-summary-cards (profile details, repos per language,
+most commit language, stats), rendered as static theme-independent SVGs so the
+README has no runtime dependency on an external card service.
 """
 import math
+import re
 from pathlib import Path
 
-OUT = Path(__file__).resolve().parent.parent / "assets"
+TOOLS = Path(__file__).resolve().parent
+OUT = TOOLS.parent / "assets"
 
 # axis -> {repo: authored commits in the last 12 months}
 AXES = {
-    "AI tools & RAG": {
-        "Cline_for_VisualStudio_2022_17.12": 300, "LIGClaw": 54, "RAGFlow-LIG": 47,
-        "MCP-Servers-LIG": 41, "vs_2022_mcp": 11, "Link16_RAG": 6,
-    },
+    "AI tools & RAG": {"Cline_for_VisualStudio_2022_17.12": 300, "LIGClaw": 54, "RAGFlow-LIG": 49,
+                       "MCP-Servers-LIG": 41, "vs_2022_mcp": 11, "Link16_RAG": 6},
     "Windows & .NET apps": {"stock-trader": 184, "antiblocker": 12, "dna-office": 4},
     "Infra & delivery": {"Neuxs-Gitea": 9, "Engineering-Standards": 4},
     "Real-time messaging": {
-        "HORAI": 37, "DDS_Nuget": 11, "DDSClient": 9, "DDS_CPP": 9,
+        "HORAI": 67, "DDS_Nuget": 11, "DDSClient": 9, "DDS_CPP": 9,
         "MAKRTI_Client": 7, "DDS_Discovery_Service": 5,
     },
-    "Remote desktop & media": {"Selene": 12, "Helios": 10, "VNC_Window": 4, "DesktopSplitter": 3},
+    "Remote desktop & media": {"Selene": 94, "Helios": 12, "VNC_Window": 4, "DesktopSplitter": 3},
 }
 
 # GitHub "primary language" of the repositories featured on the profile
-LANGS = [("C#", 11, "#9b6cf0"), ("C++", 4, "#f34b7d"), ("PowerShell", 2, "#3b82f6"),
-         ("TypeScript", 1, "#3178c6"), ("Go", 1, "#00add8"), ("Python", 1, "#facc15"),
-         ("No language detected", 1, "#8b949e")]
+LANGS = [("C#", 10, "#7355dd"), ("C++", 3, "#f34b7d"), ("PowerShell", 2, "#3b82f6"),
+         ("Rust", 2, "#dea584"), ("TypeScript", 1, "#3178c6"), ("Go", 1, "#00add8"),
+         ("Python", 1, "#3572a5"), ("No language detected", 1, "#8b949e")]
+
+# Public account profile + contribution totals (GraphQL contributionsCollection, 12 months)
+PROFILE = dict(public_repos=51, stars=2, forks=1, followers=2, following=6,
+               joined="Feb 2020", contributions=2289, commits=1929, prs=289, issues=13)
+# Weekly contribution totals, 2025-12-28 .. 2026-12-28 (53 GitHub calendar weeks)
+CALENDAR_WEEKLY = [0, 0, 0, 0, 0, 0, 0, 114, 164, 229, 30, 7, 0, 0, 0, 0, 25, 51,
+                   4, 48, 37, 83, 43, 17, 0, 4, 0, 182, 312, 35, 81, 113, 8, 131,
+                   1, 0, 0, 0, 0, 0, 0, 7, 4, 2, 0, 0, 0, 15, 214, 0, 9, 62, 257]
+
+# Primary language of the 41 public non-fork repositories (GitHub API)
+REPO_LANGS = [("C#", 14, "#7355dd"), ("Rust", 4, "#dea584"), ("C++", 3, "#f34b7d"),
+              ("Python", 3, "#3572a5"), ("HTML", 3, "#e34c26"), ("TypeScript", 2, "#3178c6"),
+              ("Other", 12, "#64748b")]
+REPO_LANG_TOTAL = 41
+
+# Language of the default-branch commits authored in the last 12 months (21 featured repos)
+COMMIT_LANGS = [("C#", 331, "#7355dd"), ("TypeScript", 300, "#3178c6"),
+                ("Rust", 161, "#dea584"), ("Go", 49, "#00add8"),
+                ("C++", 28, "#f34b7d"), ("PowerShell", 18, "#3b82f6"),
+                ("Other", 8, "#8b949e")]
+COMMIT_TOTAL = 895
 
 # One dark card that reads on both GitHub themes (no <picture> / media queries).
 CARD = dict(bg="#0f1530", fg="#e6edf3", mute="#a5b4fc", grid="#2c3566", fill="#7c93ff", ring="#8fa2ff")
 THEMES = {"card": CARD}
 FONT = "font-family=\"'Segoe UI',system-ui,-apple-system,Arial,sans-serif\""
+KOREAN_FONT = "font-family=\"'Segoe UI','Malgun Gothic','Apple SD Gothic Neo','Noto Sans CJK KR',system-ui,Arial,sans-serif\""
 
 
 def scores():
     totals = {a: sum(r.values()) for a, r in AXES.items()}
     top = math.log1p(max(totals.values()))
     return totals, {a: round(100 * math.log1p(t) / top) for a, t in totals.items()}
+
+
+def card_frame(title, subtitle, badge=""):
+    t = CARD
+    s = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 200" width="340" height="200" role="img" '
+         f'aria-label="{title.replace(chr(38), "&amp;")}">',
+         f'<rect x="1" y="1" width="338" height="198" rx="14" fill="{t["bg"]}" stroke="{t["grid"]}"/>',
+         f'<circle cx="24" cy="27" r="5" fill="{t["fill"]}"/>',
+         f'<text x="36" y="32" {FONT} font-size="14" font-weight="700" fill="{t["fg"]}">{title.replace("&", "&amp;")}</text>']
+    if badge:
+        s.append(f'<text x="318" y="31" text-anchor="end" {FONT} font-size="9" fill="{t["mute"]}">{badge}</text>')
+    s.append(f'<text x="22" y="49" {FONT} font-size="9.5" fill="{t["mute"]}">{subtitle.replace("&", "&amp;")}</text>')
+    return s
+
+
+def card_profile():
+    t = CARD
+    s = card_frame("Profile details", "12-month contribution activity", "since " + PROFILE["joined"])
+    x0, x1, y0, y1 = 22, 318, 66, 130
+    data = CALENDAR_WEEKLY
+    step = (x1 - x0) / (len(data) - 1)
+    top = max(data) or 1
+    pts = [(x0 + i * step, y1 - (v / top) * (y1 - y0)) for i, v in enumerate(data)]
+    line = " ".join(f"{x:.1f},{y:.1f}" for x, y in pts)
+    s.append(f'<defs><linearGradient id="area" x1="0" y1="0" x2="0" y2="1">'
+             f'<stop offset="0" stop-color="{t["fill"]}" stop-opacity="0.50"/>'
+             f'<stop offset="1" stop-color="{t["fill"]}" stop-opacity="0.04"/></linearGradient></defs>')
+    s.append(f'<line x1="{x0}" y1="{y1}" x2="{x1}" y2="{y1}" stroke="{t["grid"]}"/>')
+    s.append(f'<polygon points="{x0:.1f},{y1} {line} {x1:.1f},{y1}" fill="url(#area)"/>')
+    s.append(f'<polyline points="{line}" fill="none" stroke="{t["ring"]}" stroke-width="1.8" stroke-linejoin="round"/>')
+    s.append(f'<text x="22" y="150" {FONT} font-size="12" font-weight="700" fill="{t["fg"]}">'
+             f'{PROFILE["contributions"]:,} <tspan font-size="9.5" font-weight="400" fill="{t["mute"]}">contributions · {PROFILE["commits"]:,} commits · {PROFILE["prs"]} PRs</tspan></text>')
+    for x, val, label in ((22, PROFILE["public_repos"], "public repos"),
+                          (132, PROFILE["followers"], "followers"),
+                          (232, PROFILE["following"], "following")):
+        s.append(f'<circle cx="{x + 4}" cy="172" r="3" fill="{t["ring"]}"/>')
+        s.append(f'<text x="{x + 13}" y="176" {FONT} font-size="11" font-weight="700" fill="{t["fg"]}">{val}'
+                 f' <tspan font-size="9" font-weight="400" fill="{t["mute"]}">{label}</tspan></text>')
+    s.append("</svg>")
+    return "\n".join(s)
+
+
+def donut_paths(cx, cy, outer, inner, slices):
+    total = sum(v for _, v, _ in slices) or 1
+    angle = -math.pi / 2
+    paths = []
+    for _, value, color in slices:
+        sweep = 2 * math.pi * value / total
+        a0, a1 = angle + 0.015, angle + sweep - 0.015
+        if a1 <= a0:
+            angle += sweep
+            continue
+        p0 = (cx + outer * math.cos(a0), cy + outer * math.sin(a0))
+        p1 = (cx + outer * math.cos(a1), cy + outer * math.sin(a1))
+        p2 = (cx + inner * math.cos(a1), cy + inner * math.sin(a1))
+        p3 = (cx + inner * math.cos(a0), cy + inner * math.sin(a0))
+        large = 1 if sweep > math.pi else 0
+        paths.append(f'<path d="M{p0[0]:.1f} {p0[1]:.1f} A{outer} {outer} 0 {large} 1 {p1[0]:.1f} {p1[1]:.1f} '
+                     f'L{p2[0]:.1f} {p2[1]:.1f} A{inner} {inner} 0 {large} 0 {p3[0]:.1f} {p3[1]:.1f} Z" fill="{color}"/>')
+        angle += sweep
+    return paths
+
+
+def card_donut(title, subtitle, slices, total, unit):
+    t = CARD
+    s = card_frame(title, subtitle)
+    s += donut_paths(82, 124, 47, 29, slices)
+    s.append(f'<text x="82" y="124" text-anchor="middle" {FONT} font-size="17" font-weight="700" fill="{t["fg"]}">{total}</text>')
+    s.append(f'<text x="82" y="138" text-anchor="middle" {FONT} font-size="9" fill="{t["mute"]}">{unit}</text>')
+    for i, (name, value, color) in enumerate(slices):
+        y = 75 + i * 17
+        s.append(f'<circle cx="154" cy="{y - 3.5}" r="4" fill="{color}"/>')
+        s.append(f'<text x="164" y="{y}" {FONT} font-size="10" fill="{t["fg"]}">{name}</text>')
+        s.append(f'<text x="318" y="{y}" text-anchor="end" {FONT} font-size="10" fill="{t["mute"]}">{value}</text>')
+    s.append("</svg>")
+    return "\n".join(s)
+
+
+def stat_icon(kind, x, y):
+    col = CARD["ring"]
+    glyphs = {
+        "star": f'<path d="M{x+5} {y} l1.5 3.2 3.5 .5 -2.5 2.5 .6 3.5 -3.1 -1.7 -3.1 1.7 .6 -3.5 -2.5 -2.5 3.5 -.5z"/>',
+        "fork": f'<circle cx="{x+2.5}" cy="{y+1.5}" r="1.8"/><circle cx="{x+9.5}" cy="{y+1.5}" r="1.8"/>'
+                f'<circle cx="{x+6}" cy="{y+9.5}" r="1.8"/><path d="M{x+2.5} {y+3.3}v2a3.5 3.5 0 0 0 3.5 3.5h0a3.5 3.5 0 0 0 3.5 -3.5v-2" fill="none" stroke="{col}" stroke-width="1.2"/>',
+        "repo": f'<rect x="{x}" y="{y}" width="11" height="10" rx="1.5" fill="none" stroke="{col}" stroke-width="1.2"/>'
+                f'<path d="M{x+2} {y+3}h7M{x+2} {y+6}h5" stroke="{col}" stroke-width="1.2"/>',
+        "commit": f'<circle cx="{x+6}" cy="{y+5}" r="2.5" fill="none" stroke="{col}" stroke-width="1.3"/>'
+                  f'<path d="M{x+6} {y}v2.5M{x+6} {y+7.5}V{y+10}" stroke="{col}" stroke-width="1.2"/>',
+        "pr": f'<circle cx="{x+2.5}" cy="{y+2}" r="1.6"/><circle cx="{x+2.5}" cy="{y+9}" r="1.6"/>'
+              f'<circle cx="{x+9.5}" cy="{y+9}" r="1.6"/><path d="M{x+2.5} {y+3.6}v3.8M{x+9.5} {y+7.4}V{y+3}h-4l1.5 -1.5M{x+6.5} {y+1.5}L{x+8} {y+3}L{x+6.5} {y+4.5}" '
+              f'fill="none" stroke="{col}" stroke-width="1.1"/>',
+        "issue": f'<circle cx="{x+6}" cy="{y+5}" r="4.5" fill="none" stroke="{col}" stroke-width="1.2"/>'
+                 f'<path d="M{x+6} {y+2.5}v3M{x+6} {y+7}h.01" stroke="{col}" stroke-width="1.3" stroke-linecap="round"/>',
+    }
+    return f'<g fill="{col}">{glyphs[kind]}</g>'
+
+
+def card_stats():
+    t = CARD
+    s = card_frame("Stats", "public GitHub totals · 12-month activity", "2026-12-28")
+    cells = [("star", f'{PROFILE["stars"]:,}', "total stars"),
+             ("fork", f'{PROFILE["forks"]:,}', "total forks"),
+             ("repo", f'{PROFILE["public_repos"]}', "public repos"),
+             ("commit", f'{PROFILE["commits"]:,}', "commits (12m)"),
+             ("pr", f'{PROFILE["prs"]}', "pull requests"),
+             ("issue", f'{PROFILE["issues"]}', "issues")]
+    for i, (kind, value, label) in enumerate(cells):
+        cx = 22 + (i % 3) * 100
+        cy = 62 + (i // 3) * 62
+        s.append(f'<rect x="{cx}" y="{cy}" width="94" height="54" rx="8" fill="#151d40" stroke="{t["grid"]}"/>')
+        s.append(stat_icon(kind, cx + 9, cy + 10))
+        s.append(f'<text x="{cx + 27}" y="{cy + 23}" {FONT} font-size="14" font-weight="700" fill="{t["fg"]}">{value}</text>')
+        s.append(f'<text x="{cx + 10}" y="{cy + 43}" {FONT} font-size="9" fill="{t["mute"]}">{label}</text>')
+    s.append("</svg>")
+    return "\n".join(s)
+
+
+def logo_badge(source, label, width=220, height=52):
+    """Wrap an official public-domain SVG logo in a light tile that reads on both GitHub themes.
+
+    Upstream logo sources (Wikimedia Commons, public domain):
+      - tools/logos/hanyang-university.svg: File:Hanyang_University_KORENG_logo.svg
+      - tools/logos/lig-defense-aerospace.svg: File:LIG_Defense_%26_Aerospace_CI_Logo.svg
+    """
+    svg = (TOOLS / "logos" / source).read_text(encoding="utf-8")
+    body = re.sub(r"^.*?<svg[^>]*>", "", svg, count=1, flags=re.S).rsplit("</svg>", 1)[0]
+    vb = re.search(r'viewBox="\s*([-\d.]+)\s+([-\d.]+)\s+([-\d.]+)\s+([-\d.]+)"', svg)
+    vx, vy, vw, vh = (float(v) for v in vb.groups())
+    pad = 9
+    scale = min((width - 2 * pad) / vw, (height - 2 * pad) / vh)
+    tx = (width - vw * scale) / 2 - vx * scale
+    ty = (height - vh * scale) / 2 - vy * scale
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" '
+            f'width="{width}" height="{height}" role="img" aria-label="{label.replace("&", "&amp;")}">'
+            f'<rect x="1" y="1" width="{width - 2}" height="{height - 2}" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>'
+            f'<g transform="translate({tx:.3f} {ty:.3f}) scale({scale:.6f})">{body}</g></svg>')
+
+
+def icon_developer():
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="40" height="40" role="img" aria-label="Developer">
+<rect x="1" y="1" width="38" height="38" rx="9" fill="{CARD["bg"]}" stroke="{CARD["grid"]}"/>
+<path d="M14 14 L8 20 L14 26 M26 14 L32 20 L26 26 M22.5 12 L17.5 28" fill="none" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9 32h22" stroke="#f0abfc" stroke-width="1.5" stroke-linecap="round"/>
+</svg>'''
 
 
 def radar(theme):
@@ -118,7 +291,7 @@ TIMELINE = {
 def timeline(data, lang):
     t = CARD
     title, sub, cols = data
-    font = "font-family=\"'Segoe UI','Malgun Gothic','Apple SD Gothic Neo','Noto Sans CJK KR',system-ui,Arial,sans-serif\""
+    font = KOREAN_FONT
     s = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" width="720" height="330" role="img" aria-label="{title}">',
          f'<rect width="720" height="330" rx="16" fill="{t["bg"]}" stroke="#2c3566"/>',
          f'<text x="40" y="40" {font} font-size="18" font-weight="700" fill="{t["fg"]}">{title}</text>',
@@ -163,12 +336,27 @@ def banner():
 
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
+    (OUT / "icons").mkdir(exist_ok=True)
     (OUT / "banner.svg").write_text(banner(), encoding="utf-8")
     for th in THEMES:
         (OUT / "radar.svg").write_text(radar(th), encoding="utf-8")
         (OUT / "languages.svg").write_text(languages(th), encoding="utf-8")
     for lang, rows in TIMELINE.items():
         (OUT / f"timeline-{lang}.svg").write_text(timeline(rows, lang), encoding="utf-8")
+    (OUT / "card-profile.svg").write_text(card_profile(), encoding="utf-8")
+    (OUT / "card-repos-language.svg").write_text(
+        card_donut("Repos per language", "41 public non-fork repositories",
+                   REPO_LANGS, REPO_LANG_TOTAL, "repos"), encoding="utf-8")
+    (OUT / "card-commit-language.svg").write_text(
+        card_donut("Most commit language", "21 featured repos · authored commits, 12 months",
+                   COMMIT_LANGS, COMMIT_TOTAL, "commits"), encoding="utf-8")
+    (OUT / "card-stats.svg").write_text(card_stats(), encoding="utf-8")
+    (OUT / "logos").mkdir(exist_ok=True)
+    (OUT / "logos" / "hanyang-university.svg").write_text(
+        logo_badge("hanyang-university.svg", "Hanyang University logo"), encoding="utf-8")
+    (OUT / "logos" / "lig-defense-aerospace.svg").write_text(
+        logo_badge("lig-defense-aerospace.svg", "LIG Defense & Aerospace logo"), encoding="utf-8")
+    (OUT / "icons" / "developer.svg").write_text(icon_developer(), encoding="utf-8")
     totals, sc = scores()
     for a in AXES:
         print(a, totals[a], sc[a])
