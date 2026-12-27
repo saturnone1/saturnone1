@@ -13,7 +13,7 @@
 <text x="205" y="128" font-family="'Segoe UI','Malgun Gothic','Apple SD Gothic Neo','Noto Sans CJK KR',system-ui,Arial,sans-serif" font-size="14" font-weight="700" fill="#e6edf3">7~8월</text>
 <text x="205" y="154" font-family="'Segoe UI','Malgun Gothic','Apple SD Gothic Neo','Noto Sans CJK KR',system-ui,Arial,sans-serif" font-size="12" fill="#e6edf3">LIGClaw</text>
 <text x="205" y="180" font-family="'Segoe UI','Malgun Gothic','Apple SD Gothic Neo','Noto Sans CJK KR',system-ui,Arial,sans-serif" font-size="12" fill="#e6edf3">RAGFlow-LIG</text>
-<text x="205" y="206" font-family="'Segoe UI','Malgun Gothic','Apple SD Gothic Neo','Noto Sans CJK KR',system-ui,Arial,sans-serif" font-size="12" fill="#e6edf3">Signal Forge</text>
+<text x="205" y="206" font-family="'Segoe UI','Malgun Gothic','Apple SD Gothic Neo','Noto Sans CJK KR',system-ui,Arial,sans-serif" font-size="12" fill="#e6edf3">HORAI</text>
 <text x="205" y="232" font-family="'Segoe UI','Malgun Gothic','Apple SD Gothic Neo','Noto Sans CJK KR',system-ui,Arial,sans-serif" font-size="12" fill="#e6edf3">Neuxs-Gitea</text>
 <text x="205" y="258" font-family="'Segoe UI','Malgun Gothic','Apple SD Gothic Neo','Noto Sans CJK KR',system-ui,Arial,sans-serif" font-size="12" fill="#e6edf3">StockTrader</text>
 <circle cx="376" cy="100" r="6" fill="#8fa2ff"/>
@@ -24,5 +24,5 @@
 <circle cx="541" cy="100" r="6" fill="#8fa2ff"/>
 <text x="535" y="128" font-family="'Segoe UI','Malgun Gothic','Apple SD Gothic Neo','Noto Sans CJK KR',system-ui,Arial,sans-serif" font-size="14" font-weight="700" fill="#e6edf3">12월</text>
 <text x="535" y="154" font-family="'Segoe UI','Malgun Gothic','Apple SD Gothic Neo','Noto Sans CJK KR',system-ui,Arial,sans-serif" font-size="12" fill="#e6edf3">Selene과 Helios 리브랜드</text>
-<text x="535" y="180" font-family="'Segoe UI','Malgun Gothic','Apple SD Gothic Neo','Noto Sans CJK KR',system-ui,Arial,sans-serif" font-size="12" fill="#e6edf3">Signal Forge Rust 재작성</text>
+<text x="535" y="180" font-family="'Segoe UI','Malgun Gothic','Apple SD Gothic Neo','Noto Sans CJK KR',system-ui,Arial,sans-serif" font-size="12" fill="#e6edf3">HORAI Rust 재작성</text>
 </svg>

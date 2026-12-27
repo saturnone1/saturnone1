@@ -21,7 +21,7 @@ AXES = {
     "Windows & .NET apps": {"stock-trader": 184, "antiblocker": 12, "dna-office": 4},
     "Infra & delivery": {"Neuxs-Gitea": 9, "Engineering-Standards": 4},
     "Real-time messaging": {
-        "Signal-Forge": 37, "DDS_Nuget": 11, "DDSClient": 9, "DDS_CPP": 9,
+        "HORAI": 37, "DDS_Nuget": 11, "DDSClient": 9, "DDS_CPP": 9,
         "MAKRTI_Client": 7, "DDS_Discovery_Service": 5,
     },
     "Remote desktop & media": {"Selene": 12, "Helios": 10, "VNC_Window": 4, "DesktopSplitter": 3},
@@ -104,14 +104,14 @@ def languages(theme):
 TIMELINE = {
     "en": ("2026 timeline", "Repository creation dates; December shows the latest merged work", [
         ("May – Jun", ["Cline for VS 2022", "VS MCP server", "MCP server bundle", "DDS libraries"]),
-        ("Jul – Aug", ["LIGClaw", "RAGFlow-LIG", "Signal Forge", "Neuxs-Gitea", "StockTrader"]),
+        ("Jul – Aug", ["LIGClaw", "RAGFlow-LIG", "HORAI", "Neuxs-Gitea", "StockTrader"]),
         ("Oct – Nov", ["Selene and Helios", "DesktopSplitter", "DnA Office"]),
-        ("Dec", ["Selene and Helios rebrand", "Signal Forge Rust rewrite"])]),
+        ("Dec", ["Selene and Helios rebrand", "HORAI Rust rewrite"])]),
     "ko": ("2026 타임라인", "저장소 생성일 기준, 12월은 최근 병합된 작업", [
         ("5~6월", ["Cline for VS 2022", "VS MCP 서버", "MCP 서버 번들", "DDS 라이브러리"]),
-        ("7~8월", ["LIGClaw", "RAGFlow-LIG", "Signal Forge", "Neuxs-Gitea", "StockTrader"]),
+        ("7~8월", ["LIGClaw", "RAGFlow-LIG", "HORAI", "Neuxs-Gitea", "StockTrader"]),
         ("10~11월", ["Selene과 Helios", "DesktopSplitter", "DnA Office"]),
-        ("12월", ["Selene과 Helios 리브랜드", "Signal Forge Rust 재작성"])]),
+        ("12월", ["Selene과 Helios 리브랜드", "HORAI Rust 재작성"])]),
 }
 
 
